@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garage Ozerv · 1967 Ford Mustang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #15181d;
+    --bg-deep: #0b0d10;
+    --text: #e8ecf2;
+    --muted: #7d8592;
+    --line: #2c323c;
+    --accent: #e0303a;
+    --paint-filter: none;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Saira Semi Condensed", "Segoe UI", sans-serif;
+    background: var(--bg-deep);
+    color: var(--text);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- Sahne ---------- */
+  .stage {
+    position: relative;
+    height: 100vh;
+    min-height: 580px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 34px 56px 30px;
+    background:
+      radial-gradient(ellipse 55% 50% at 50% 52%, #262b33 0%, rgba(38,43,51,0) 70%),
+      linear-gradient(180deg, #1a1e24 0%, var(--bg) 60%, #111317 100%);
+  }
+
+  /* ---------- Üst menü ---------- */
+  header { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 5; }
+  .logo { font-weight: 700; letter-spacing: .18em; font-size: 15px; }
+  .logo span { color: var(--accent); transition: color .6s; }
+  nav { display: flex; gap: 38px; font-size: 11px; letter-spacing: .16em; font-weight: 600; transition: opacity .4s; }
+  nav a { opacity: .8; transition: opacity .2s; }
+  nav a:hover { opacity: 1; }
+  .close-btn {
+    position: absolute; right: 0; top: 50%; translate: 0 -50%;
+    font-size: 28px; line-height: 1; opacity: 0; pointer-events: none; transition: opacity .4s;
+  }
+
+  /* ---------- Orta alan ---------- */
+  main {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) 2.8fr minmax(190px, 1fr);
+    align-items: center;
+    z-index: 2;
+  }
+  .info, .specs { position: relative; z-index: 3; transition: opacity .5s, transform .6s cubic-bezier(.2,.7,.2,1); }
+
+  .info h1 {
+    font-size: clamp(30px, 3.2vw, 46px);
+    line-height: 1.02; font-weight: 700; letter-spacing: .04em;
+  }
+  .info h1 small { display: block; font-size: .62em; font-weight: 600; color: #c9d0da; letter-spacing: .06em; }
+  .info p { margin-top: 18px; max-width: 250px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+  .rating { margin-top: 26px; font-size: 42px; font-weight: 300; letter-spacing: .03em; }
+  .stars { margin-top: 2px; font-size: 13px; letter-spacing: 4px; color: #fff; }
+  .stars .off { color: #49505b; }
+
+  .car-zone {
+    position: relative; height: 100%;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px;
+  }
+  .car-wrap {
+    position: relative;
+    width: min(104%, 920px);
+    transition: transform 1s cubic-bezier(.2,.7,.2,1);
+    transform: translate(var(--px, 0px), var(--py, 0px)) scale(1);
+  }
+  .car {
+    display: block; width: 100%; height: auto;
+    filter: var(--paint-filter) brightness(.92) contrast(1.06);
+    /* fotoğrafın kenarlarını karanlık sahneye erit */
+    -webkit-mask-image: radial-gradient(ellipse 50% 48% at 50% 56%, #000 45%, rgba(0,0,0,.6) 70%, transparent 100%);
+            mask-image: radial-gradient(ellipse 50% 48% at 50% 56%, #000 45%, rgba(0,0,0,.6) 70%, transparent 100%);
+    transition: filter .8s, opacity .5s, transform .7s cubic-bezier(.6,0,.2,1);
+  }
+  .car.swap { opacity: 0; transform: scale(.97); }
+
+  .explore-btn {
+    position: relative; z-index: 3;
+    padding: 8px 26px; border: 1px solid #5b636f; border-radius: 30px;
+    font-size: 10px; letter-spacing: .2em; font-weight: 600;
+    background: rgba(11,13,16,.4); backdrop-filter: blur(4px);
+    transition: background .25s, border-color .25s, opacity .4s;
+  }
+  .explore-btn:hover { background: rgba(255,255,255,.08); border-color: #9aa3ad; }
+
+  /* Özellik listesi */
+  .specs { justify-self: end; width: 190px; }
+  .specs h3 { font-size: 13px; letter-spacing: .16em; font-weight: 600; margin-bottom: 26px; }
+  .specs ul { list-style: none; position: relative; }
+  .specs ul::before {
+    content: ""; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 1px; background: var(--line);
+  }
+  .specs li {
+    position: relative; padding-left: 24px; margin-bottom: 24px;
+    font-size: 11px; line-height: 1.4; color: #b8c0cb; transition: opacity .4s;
+  }
+  .specs li::before {
+    content: ""; position: absolute; left: 0; top: 3px; width: 9px; height: 9px; border-radius: 50%;
+    background: #fff; box-shadow: 0 0 10px rgba(255,255,255,.5);
+  }
+  .specs li.dim { opacity: .3; }
+  .specs li.dim::before { background: #59606b; box-shadow: none; }
+
+  /* Renk seçici (keşfet modu) */
+  .colors {
+    position: absolute; right: -14%; top: 50%; translate: 0 -50%; z-index: 4;
+    display: flex; flex-direction: column; gap: 14px; align-items: center;
+    opacity: 0; pointer-events: none; transition: opacity .5s .2s;
+  }
+  .swatch {
+    width: 12px; height: 12px; border-radius: 50%;
+    outline: 1px solid transparent; outline-offset: 4px;
+    transition: outline-color .2s, transform .2s;
+  }
+  .swatch:hover { transform: scale(1.2); }
+  .swatch.active { outline-color: #fff; }
+  .color-name { writing-mode: vertical-rl; font-size: 10px; letter-spacing: .2em; color: var(--muted); margin-top: 8px; }
+
+  /* ---------- Alt bölüm ---------- */
+  footer {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    font-size: 11px; color: var(--muted); position: relative; z-index: 5;
+  }
+  .credit { line-height: 1.5; }
+  .thumbs { display: flex; align-items: center; gap: 16px; transition: opacity .4s; }
+  .arrow { font-size: 20px; padding: 4px 10px; color: #cfd5dd; opacity: .8; }
+  .arrow:hover { opacity: 1; }
+  .thumb-list { display: flex; gap: 12px; align-items: center; }
+  .thumb {
+    width: 84px; height: 50px; border-radius: 6px; overflow: hidden;
+    opacity: .45; transition: opacity .3s, transform .3s, box-shadow .3s;
+  }
+  .thumb img {
+    width: 100%; height: 100%; object-fit: cover; object-position: 45% 62%; display: block;
+  }
+  .thumb.active { opacity: 1; transform: scale(1.12); box-shadow: 0 0 0 1px rgba(255,255,255,.5); }
+  .thumb:hover { opacity: .85; }
+  .social { justify-self: end; display: flex; gap: 18px; }
+  .social svg { width: 14px; height: 14px; fill: #d7dce3; opacity: .85; }
+  .social a:hover svg { opacity: 1; }
+  .mouse {
+    position: absolute; left: 50%; bottom: 0; translate: -50% 0;
+    width: 18px; height: 28px; border: 1.5px solid #8a929e; border-radius: 10px;
+    opacity: 0; transition: opacity .4s;
+  }
+  .mouse::after {
+    content: ""; position: absolute; left: 50%; top: 5px; width: 2px; height: 6px; margin-left: -1px;
+    background: #cfd5dd; border-radius: 2px; animation: wheel 1.6s infinite;
+  }
+  @keyframes wheel { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(8px); } }
+
+  /* ---------- Keşfet modu ---------- */
+  body.explore nav { opacity: 0; pointer-events: none; }
+  body.explore .close-btn { opacity: .9; pointer-events: auto; }
+  body.explore .info { opacity: 0; transform: translateX(-40px); pointer-events: none; }
+  body.explore .specs { opacity: 0; transform: translateX(40px); pointer-events: none; }
+  body.explore .explore-btn, body.explore .thumbs { opacity: 0; pointer-events: none; }
+  body.explore .colors { opacity: 1; pointer-events: auto; }
+  body.explore .mouse { opacity: 1; }
+  body.explore .car-wrap { transform: translate(var(--px, 0px), var(--py, 0px)) scale(1.28); }
+
+  /* Metin geçişi */
+  .fade { transition: opacity .35s, transform .35s; }
+  .fade.hide { opacity: 0; transform: translateY(8px); }
+
+  /* ---------- Mobil ---------- */
+  @media (max-width: 860px) {
+    body { overflow: auto; }
+    .stage { height: auto; min-height: 100vh; padding: 24px 22px; gap: 20px; }
+    nav { gap: 18px; }
+    main { grid-template-columns: 1fr; gap: 26px; }
+    .car-zone { order: -1; }
+    .car-wrap { width: 112%; margin: 0 -6%; }
+    .specs { justify-self: start; }
+    .colors { right: 4px; }
+    footer { grid-template-columns: 1fr; gap: 16px; justify-items: center; text-align: center; }
+    .social { justify-self: center; }
+    .thumb { width: 64px; height: 40px; }
+    .mouse { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <header>
+    <a class="logo" href="#">GARAGE <span>OZERV</span></a>
+    <nav>
+      <a href="#">GALERİ</a>
+      <a href="#">HAKKINDA</a>
+      <a href="#">İLETİŞİM</a>
+    </nav>
+    <button class="close-btn" id="closeBtn" aria-label="Kapat">&times;</button>
+  </header>
+
+  <main>
+    <section class="info">
+      <div class="fade" id="infoText">
+        <h1 id="carName">MUSTANG<small>HARDTOP 1967</small></h1>
+        <p id="carDesc"></p>
+        <div class="rating" id="carRating">4.7</div>
+        <div class="stars" id="carStars"></div>
+      </div>
+    </section>
+
+    <section class="car-zone">
+      <div class="car-wrap" id="carWrap">
+        <img class="car" id="car" src="mustang.webp" alt="Kırmızı 1967 Ford Mustang Hardtop">
+      </div>
+      <button class="explore-btn" id="exploreBtn">KEŞFET</button>
+      <div class="colors" id="colors"></div>
+    </section>
+
+    <aside class="specs">
+      <h3>ÖZELLİKLER</h3>
+      <ul class="fade" id="specList"></ul>
+    </aside>
+  </main>
+
+  <footer>
+    <span class="credit">© 2026 Garage Ozerv · Tüm hakları saklıdır</span>
+    <div class="thumbs">
+      <button class="arrow" id="prev" aria-label="Önceki">&#8249;</button>
+      <div class="thumb-list" id="thumbList"></div>
+      <button class="arrow" id="next" aria-label="Sonraki">&#8250;</button>
+    </div>
+    <div class="social">
+      <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l.5-4H14V8.6c0-.4.3-.6.6-.6z"/></svg></a>
+      <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a>
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7c-.1-1.6-.4-3-1.6-4.2S17.6 1.2 16 1.1C14.4 1 9.6 1 8 1.1 6.4 1.2 5 1.5 3.8 2.7S2.2 5.4 2.1 7C2 8.6 2 15.4 2.1 17c.1 1.6.4 3 1.6 4.2s2.6 1.6 4.2 1.7c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.7s1.6-2.6 1.7-4.2c.1-1.6.1-8.4.1-10zM19.8 19a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-6 .4s-4.7.1-6-.4A3.3 3.3 0 0 1 4.2 19c-.5-1.3-.4-4.3-.4-6s-.1-4.7.4-6A3.3 3.3 0 0 1 6 5.2c1.3-.5 4.3-.4 6-.4s4.7-.1 6 .4A3.3 3.3 0 0 1 19.8 7c.5 1.3.4 4.3.4 6s.1 4.7-.4 6z"/></svg></a>
+    </div>
+    <div class="mouse"></div>
+  </footer>
+</div>
+
+<script>
+  /* Fotoğraftaki araba kırmızı. Diğer renkler CSS filtresiyle elde ediliyor. */
+  const paints = [
+    { name: "CANDYAPPLE RED",  swatch: "#c01822", filter: "none",                                           accent: "#e0303a" },
+    { name: "NIGHTMIST BLUE",  swatch: "#1f3a78", filter: "hue-rotate(222deg) saturate(.85) brightness(.85)", accent: "#4f7dff" },
+    { name: "HIGHLAND GREEN",  swatch: "#1f5a3c", filter: "hue-rotate(140deg) saturate(.55) brightness(.75)", accent: "#3fbf7f" },
+    { name: "COPPER BRONZE",   swatch: "#8a3d1c", filter: "hue-rotate(38deg) saturate(.6) brightness(1.15)",  accent: "#d9b56f" },
+    { name: "SILVER FROST",    swatch: "#a7afb8", filter: "grayscale(1) brightness(1.12)",                    accent: "#c5ccd4" },
+    { name: "RAVEN BLACK",     swatch: "#16181b", filter: "grayscale(1) brightness(.62) contrast(1.2)",       accent: "#9aa3ad" }
+  ];
+
+  /* Alt şeritteki üç versiyon */
+  const cars = [
+    {
+      name: "MUSTANG", sub: "HARDTOP 1967", paint: 0, rating: 4.7,
+      desc: "1967'de yenilenen Mustang daha geniş gövdesi, yan hava girişleri ve üç parçalı stop lambalarıyla efsaneleşti. Hardtop, ailenin en çok satan versiyonuydu.",
+      specs: ["4.7 L (289) V8 motor", "200 beygir güç", "0-100 km/s: 9.4 sn", "Azami hız: 180 km/s", "3 vitesli Cruise-O-Matic"]
+    },
+    {
+      name: "MUSTANG", sub: "HARDTOP GT", paint: 1, rating: 4.8,
+      desc: "GT paketiyle gelen sis farları, çift egzoz ve daha sert süspansiyon, Mustang'e sportif bir karakter kazandırdı. Nightmist Blue, 1967'nin en şık renklerindendi.",
+      specs: ["4.7 L (289) V8 4V motor", "225 beygir güç", "0-100 km/s: 8.3 sn", "Azami hız: 190 km/s", "4 vitesli manuel"]
+    },
+    {
+      name: "MUSTANG", sub: "HARDTOP 390 GT", paint: 2, rating: 4.9,
+      desc: "1967'de ilk kez sunulan 390 big-block V8, Mustang'e güçlü bir tork ve unutulmaz bir egzoz sesi kazandırdı. Highland Green ise bu motorun simge rengi oldu.",
+      specs: ["6.4 L (390) V8 motor", "320 beygir güç", "0-100 km/s: 7.0 sn", "Azami hız: 200 km/s", "4 vitesli manuel"]
+    }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement;
+  let current = 0, busy = false;
+
+  /* Küçük resimler */
+  cars.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "thumb";
+    b.setAttribute("aria-label", c.name + " " + c.sub);
+    b.innerHTML = '<img src="mustang.webp" alt="" style="filter:' + paints[c.paint].filter + '">';
+    b.onclick = () => go(i);
+    $("thumbList").appendChild(b);
+  });
+
+  /* Renk seçici */
+  paints.forEach((p, i) => {
+    const s = document.createElement("button");
+    s.className = "swatch";
+    s.style.background = p.swatch;
+    s.title = p.name;
+    s.onclick = () => setPaint(i);
+    $("colors").appendChild(s);
+  });
+  const colorName = document.createElement("span");
+  colorName.className = "color-name";
+  $("colors").appendChild(colorName);
+
+  function setPaint(i) {
+    const p = paints[i];
+    root.style.setProperty("--paint-filter", p.filter);
+    root.style.setProperty("--accent", p.accent);
+    colorName.textContent = p.name;
+    document.querySelectorAll(".swatch").forEach((s, k) => s.classList.toggle("active", k === i));
+  }
+
+  function renderText(c) {
+    $("carName").innerHTML = c.name + "<small>" + c.sub + "</small>";
+    $("carDesc").textContent = c.desc;
+    $("carRating").textContent = c.rating.toFixed(1);
+    const full = Math.round(c.rating);
+    $("carStars").innerHTML = "★".repeat(full) + '<span class="off">' + "★".repeat(5 - full) + "</span>";
+    $("specList").innerHTML = c.specs.map((s, i) =>
+      '<li class="' + (i > 2 ? "dim" : "") + '">' + s + "</li>").join("");
+    document.querySelectorAll(".thumb").forEach((t, i) => t.classList.toggle("active", i === current));
+  }
+
+  function go(i) {
+    i = (i + cars.length) % cars.length;
+    if (i === current || busy) return;
+    busy = true;
+    const texts = [$("infoText"), $("specList")];
+    texts.forEach(t => t.classList.add("hide"));
+    $("car").classList.add("swap");
+    setTimeout(() => {
+      current = i;
+      setPaint(cars[i].paint);
+      renderText(cars[i]);
+      $("car").classList.remove("swap");
+      texts.forEach(t => t.classList.remove("hide"));
+      setTimeout(() => busy = false, 500);
+    }, 450);
+  }
+
+  $("prev").onclick = () => go(current - 1);
+  $("next").onclick = () => go(current + 1);
+
+  /* Keşfet modu */
+  function setExplore(on) {
+    document.body.classList.toggle("explore", on);
+    if (!on) setPaint(cars[current].paint);
+  }
+  $("exploreBtn").onclick = () => setExplore(true);
+  $("closeBtn").onclick = () => setExplore(false);
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") setExplore(false);
+    if (document.body.classList.contains("explore")) return;
+    if (e.key === "ArrowRight") go(current + 1);
+    if (e.key === "ArrowLeft") go(current - 1);
+  });
+
+  /* Fare hareketiyle hafif derinlik (parallax) */
+  document.addEventListener("pointermove", e => {
+    if (matchMedia("(max-width: 860px)").matches) return;
+    const x = (e.clientX / innerWidth - .5) * -18;
+    const y = (e.clientY / innerHeight - .5) * -10;
+    root.style.setProperty("--px", x + "px");
+    root.style.setProperty("--py", y + "px");
+  });
+
+  setPaint(cars[0].paint);
+  renderText(cars[0]);
+</script>
+</body>
+</html>
